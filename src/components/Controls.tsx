@@ -50,7 +50,7 @@ export const Controls: React.FC<ControlsProps> = ({
           id="collapse-toggle"
           onClick={() => setIsCollapsed(!isCollapsed)}
           className="bg-neutral-900/90 hover:bg-neutral-800 text-neutral-300 border-l border-y border-neutral-800 p-3 rounded-l-xl backdrop-blur-md shadow-2xl focus:outline-none focus:ring-1 focus:ring-pink-500/50 mt-4 transition-colors"
-          title={isCollapsed ? "展开面板" : "收起面板"}
+          title={isCollapsed ? (settings.language === 'zh' ? "展开面板" : "Expand Panel") : (settings.language === 'zh' ? "收起面板" : "Collapse Panel")}
         >
           {isCollapsed ? (
             <Sliders className="w-5 h-5 animate-pulse text-pink-400" />
@@ -66,18 +66,49 @@ export const Controls: React.FC<ControlsProps> = ({
             <div className="flex items-center gap-2">
               <Heart className={`w-5 h-5 fill-pink-500 text-pink-500 ${settings.isBeating ? 'animate-pulse' : ''}`} />
               <h1 className="text-sm font-semibold tracking-wide text-neutral-100 uppercase">
-                粒子跳动心率
+                {settings.language === 'zh' ? '粒子跳动心率' : 'Aura Particle Heart'}
               </h1>
             </div>
             <button
               id="randomize-btn"
               onClick={onRandomize}
               className="text-xs text-neutral-400 hover:text-pink-400 flex items-center gap-1 bg-neutral-900/80 px-2 py-1 rounded-md border border-neutral-800 hover:border-pink-500/30 transition-all cursor-pointer"
-              title="随机调整所有参数"
+              title={settings.language === 'zh' ? "随机调整所有参数" : "Randomize all parameters"}
             >
               <Shuffle className="w-3 h-3" />
-              <span>随机</span>
+              <span>{settings.language === 'zh' ? '随机' : 'Random'}</span>
             </button>
+          </div>
+
+          {/* Language Selector */}
+          <div className="flex items-center justify-between bg-neutral-900/35 border border-neutral-900/50 p-1.5 rounded-xl text-xs">
+            <span className="text-neutral-400 font-medium px-1">
+              {settings.language === 'zh' ? '🌐 切换语言' : '🌐 Language'}
+            </span>
+            <div className="flex gap-1">
+              <button
+                id="lang-zh"
+                onClick={() => updateSetting('language', 'zh')}
+                className={`px-2.5 py-0.5 rounded-lg text-[10px] font-bold transition-all cursor-pointer ${
+                  settings.language === 'zh'
+                    ? 'bg-pink-600 text-white shadow shadow-pink-600/30'
+                    : 'text-neutral-400 hover:text-neutral-200 hover:bg-neutral-900/40'
+                }`}
+              >
+                中文
+              </button>
+              <button
+                id="lang-en"
+                onClick={() => updateSetting('language', 'en')}
+                className={`px-2.5 py-0.5 rounded-lg text-[10px] font-bold transition-all cursor-pointer ${
+                  settings.language === 'en'
+                    ? 'bg-pink-600 text-white shadow shadow-pink-600/30'
+                    : 'text-neutral-400 hover:text-neutral-200 hover:bg-neutral-900/40'
+                }`}
+              >
+                EN
+              </button>
+            </div>
           </div>
 
           {/* Quick Control Ribbons */}
@@ -85,26 +116,26 @@ export const Controls: React.FC<ControlsProps> = ({
             <button
               id="action-explode"
               onClick={onExplode}
-              className="py-1.5 px-2 bg-pink-900/20 hover:bg-pink-950/40 text-pink-300 border border-pink-900/30 rounded-lg text-xs font-medium transition-all hover:scale-[1.03] active:scale-[0.97] flex items-center justify-center gap-1 cursor-pointer"
+              className="py-1.5 px-2 bg-pink-900/20 hover:bg-pink-950/40 text-pink-300 border border-pink-900/30 rounded-lg text-[11px] font-medium transition-all hover:scale-[1.03] active:scale-[0.97] flex items-center justify-center gap-1 cursor-pointer"
             >
               <Zap className="w-3.5 h-3.5" />
-              <span>脉冲爆破</span>
+              <span>{settings.language === 'zh' ? '脉冲爆破' : 'Force Pulse'}</span>
             </button>
             <button
               id="action-shatter"
               onClick={onShatter}
-              className="py-1.5 px-2 bg-purple-900/20 hover:bg-purple-950/40 text-purple-300 border border-purple-900/30 rounded-lg text-xs font-medium transition-all hover:scale-[1.03] active:scale-[0.97] flex items-center justify-center gap-1 cursor-pointer"
+              className="py-1.5 px-2 bg-purple-900/20 hover:bg-purple-950/40 text-purple-300 border border-purple-900/30 rounded-lg text-[11px] font-medium transition-all hover:scale-[1.03] active:scale-[0.97] flex items-center justify-center gap-1 cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5" />
-              <span>混沌散开</span>
+              <span>{settings.language === 'zh' ? '混沌散开' : 'Scatter'}</span>
             </button>
             <button
               id="action-implode"
               onClick={onImplode}
-              className="py-1.5 px-2 bg-blue-900/20 hover:bg-blue-950/40 text-blue-300 border border-blue-900/30 rounded-lg text-xs font-medium transition-all hover:scale-[1.03] active:scale-[0.97] flex items-center justify-center gap-1 cursor-pointer"
+              className="py-1.5 px-2 bg-blue-900/20 hover:bg-blue-950/40 text-blue-300 border border-blue-900/30 rounded-lg text-[11px] font-medium transition-all hover:scale-[1.03] active:scale-[0.97] flex items-center justify-center gap-1 cursor-pointer"
             >
               <Minimize2 className="w-3.5 h-3.5" />
-              <span>内聚重组</span>
+              <span>{settings.language === 'zh' ? '内聚重组' : 'Reassemble'}</span>
             </button>
           </div>
 
@@ -119,7 +150,7 @@ export const Controls: React.FC<ControlsProps> = ({
                   : 'border-transparent text-neutral-400 hover:text-neutral-200'
               }`}
             >
-              核心外观
+              {settings.language === 'zh' ? '核心外观' : 'Appearance'}
             </button>
             <button
               id="tab-physics"
@@ -130,7 +161,7 @@ export const Controls: React.FC<ControlsProps> = ({
                   : 'border-transparent text-neutral-400 hover:text-neutral-200'
               }`}
             >
-              物理引擎
+              {settings.language === 'zh' ? '物理引擎' : 'Physics'}
             </button>
             <button
               id="tab-info"
@@ -141,7 +172,7 @@ export const Controls: React.FC<ControlsProps> = ({
                   : 'border-transparent text-neutral-400 hover:text-neutral-200'
               }`}
             >
-              交互指引
+              {settings.language === 'zh' ? '交互指引' : 'How Play'}
             </button>
           </div>
 
@@ -151,7 +182,7 @@ export const Controls: React.FC<ControlsProps> = ({
               {/* Color Themes */}
               <div className="flex flex-col gap-2">
                 <label className="text-xs font-medium text-neutral-300 flex items-center justify-between">
-                  <span>主题色盘</span>
+                  <span>{settings.language === 'zh' ? '主题色盘' : 'Theme Palettes'}</span>
                   <span className="text-[10px] text-pink-400/80 font-mono font-medium">
                     {currentTheme.name}
                   </span>
@@ -189,9 +220,17 @@ export const Controls: React.FC<ControlsProps> = ({
                     <Cake className={`w-5 h-5 ${settings.isBirthdayMode ? 'text-amber-400 animate-bounce' : 'text-neutral-400'}`} />
                     <div className="flex flex-col">
                       <span className={`text-xs font-bold ${settings.isBirthdayMode ? 'text-amber-300' : 'text-neutral-300'}`}>
-                        何梦琪专属 · 生日模式
+                        {settings.language === 'zh' 
+                          ? `${settings.birthdayName}专属 · 生日模式`
+                          : `${settings.birthdayName}'s Special Mode`
+                        }
                       </span>
-                      <span className="text-[10px] text-neutral-500">8岁生日快乐庆典定制</span>
+                      <span className="text-[10px] text-neutral-500">
+                        {settings.language === 'zh'
+                          ? `${settings.birthdayAge}岁生日快乐庆典定制`
+                          : `${settings.birthdayAge}th Birthday Special Customization`
+                        }
+                      </span>
                     </div>
                   </div>
                   <button
@@ -223,9 +262,77 @@ export const Controls: React.FC<ControlsProps> = ({
                     }`} />
                   </button>
                 </div>
+
                 {settings.isBirthdayMode && (
-                  <div className="mt-2.5 text-[10px] text-amber-200/95 leading-relaxed bg-amber-500/10 border border-amber-500/20 rounded-lg p-2">
-                    💝 祝小公主何梦琪8岁生日快乐！身体健康，学习进步！开启专属生日仙境，飘浮浪漫金粉粒子，伴随清脆水晶圣歌律动。
+                  <div className="mt-2.5 flex flex-col gap-2.5 bg-amber-500/10 border border-amber-500/20 rounded-lg p-2.5">
+                    <div className="text-[10px] text-amber-200/95 leading-relaxed">
+                      {settings.language === 'zh'
+                        ? `💝 祝小公主 ${settings.birthdayName} ${settings.birthdayAge} 岁生日快乐！${settings.blessingZh}！开启专属生日仙境，飘浮浪漫金粉粒子，伴随清脆水晶圣歌律动。`
+                        : `💝 Happy ${settings.birthdayAge}th Birthday, princess ${settings.birthdayName}! ${settings.blessingEn}! Cosmic gold dust particles rising with magical sweet star chime notes.`
+                      }
+                    </div>
+
+                    {/* LIVE CUSTOMIZER INPUTS */}
+                    <div className="border-t border-amber-500/20 pt-2.5 flex flex-col gap-2">
+                      <div className="text-[9px] text-amber-400 font-bold tracking-wider uppercase">
+                        {settings.language === 'zh' ? '✍️ 实时定制祝福信息' : '✍️ LIVE CUSTOMIZE TEXT'}
+                      </div>
+                      
+                      {/* Name customization */}
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[9px] text-neutral-400 whitespace-nowrap min-w-[40px]">
+                          {settings.language === 'zh' ? '姓名' : 'Name'}
+                        </span>
+                        <input
+                          type="text"
+                          value={settings.birthdayName}
+                          onChange={(e) => updateSetting('birthdayName', e.target.value)}
+                          className="w-full bg-neutral-950 border border-neutral-800 focus:border-amber-500/50 rounded px-1.5 py-0.5 text-[10px] text-amber-100 outline-none"
+                          maxLength={16}
+                        />
+                      </div>
+
+                      {/* Age customization */}
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[9px] text-neutral-400 whitespace-nowrap min-w-[40px]">
+                          {settings.language === 'zh' ? '年龄' : 'Age'}
+                        </span>
+                        <input
+                          type="number"
+                          value={settings.birthdayAge}
+                          onChange={(e) => updateSetting('birthdayAge', parseInt(e.target.value) || 0)}
+                          className="w-full bg-neutral-950 border border-neutral-800 focus:border-amber-500/50 rounded px-1.5 py-0.5 text-[10px] text-amber-100 outline-none"
+                          min={1}
+                          max={150}
+                        />
+                      </div>
+
+                      {/* Chinese Blessing customization */}
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[9px] text-neutral-400 whitespace-nowrap min-w-[40px]">
+                          {settings.language === 'zh' ? '中文祝福' : 'ZH Wish'}
+                        </span>
+                        <input
+                          type="text"
+                          value={settings.blessingZh}
+                          onChange={(e) => updateSetting('blessingZh', e.target.value)}
+                          className="w-full bg-neutral-950 border border-neutral-800 focus:border-amber-500/50 rounded px-1.5 py-0.5 text-[10px] text-amber-100 outline-none"
+                        />
+                      </div>
+
+                      {/* English Blessing customization */}
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[9px] text-neutral-400 whitespace-nowrap min-w-[40px]">
+                          {settings.language === 'zh' ? '英文祝福' : 'EN Wish'}
+                        </span>
+                        <input
+                          type="text"
+                          value={settings.blessingEn}
+                          onChange={(e) => updateSetting('blessingEn', e.target.value)}
+                          className="w-full bg-neutral-950 border border-neutral-800 focus:border-amber-500/50 rounded px-1.5 py-0.5 text-[10px] text-amber-100 outline-none"
+                        />
+                      </div>
+                    </div>
                   </div>
                 )}
               </div>
@@ -235,8 +342,12 @@ export const Controls: React.FC<ControlsProps> = ({
                 {/* Beating Control */}
                 <div className="flex items-center justify-between bg-neutral-900/50 p-2.5 rounded-xl border border-neutral-900/60">
                   <div className="flex flex-col">
-                    <span className="text-[11px] font-medium text-neutral-200">自主搏动</span>
-                    <span className="text-[9px] text-neutral-500 leading-tight">心脏弹性收缩</span>
+                    <span className="text-[11px] font-medium text-neutral-200">
+                      {settings.language === 'zh' ? '自主搏动' : 'Heart Beating'}
+                    </span>
+                    <span className="text-[9px] text-neutral-500 leading-tight">
+                      {settings.language === 'zh' ? '心脏收缩弹性' : 'Elastic physical pulse'}
+                    </span>
                   </div>
                   <button
                     id="beat-toggle-btn"
@@ -254,8 +365,12 @@ export const Controls: React.FC<ControlsProps> = ({
                 {/* Sound Control */}
                 <div className="flex items-center justify-between bg-neutral-900/50 p-2.5 rounded-xl border border-neutral-900/60">
                   <div className="flex flex-col">
-                    <span className="text-[11px] font-medium text-neutral-200">声音反馈</span>
-                    <span className="text-[9px] text-neutral-500 leading-tight">真实心率声谱</span>
+                    <span className="text-[11px] font-medium text-neutral-200">
+                      {settings.language === 'zh' ? '声音反馈' : 'Acoustic Sound'}
+                    </span>
+                    <span className="text-[9px] text-neutral-500 leading-tight">
+                      {settings.language === 'zh' ? '震撼重低音谱' : 'Thunderous low thuds'}
+                    </span>
                   </div>
                   <button
                     id="sound-toggle-btn"
@@ -277,7 +392,7 @@ export const Controls: React.FC<ControlsProps> = ({
                 {settings.isBeating && (
                   <div className="flex flex-col gap-1.5">
                     <div className="flex justify-between text-[11px] font-medium text-neutral-300">
-                      <span>搏动频率</span>
+                      <span>{settings.language === 'zh' ? '搏动频率 (速度)' : 'Beating Tempo (Speed)'}</span>
                       <span className="text-pink-400 font-mono font-medium">{settings.beatSpeed.toFixed(1)}x</span>
                     </div>
                     <input
@@ -296,7 +411,7 @@ export const Controls: React.FC<ControlsProps> = ({
                 {/* Particle Count */}
                 <div className="flex flex-col gap-1.5">
                   <div className="flex justify-between text-[11px] font-medium text-neutral-300">
-                    <span>粒子数量</span>
+                    <span>{settings.language === 'zh' ? '粒子总数量' : 'Particle Count'}</span>
                     <span className="text-pink-400 font-mono font-medium">{settings.particleCount} px</span>
                   </div>
                   <input
@@ -314,7 +429,7 @@ export const Controls: React.FC<ControlsProps> = ({
                 {/* Particle Size */}
                 <div className="flex flex-col gap-1.5">
                   <div className="flex justify-between text-[11px] font-medium text-neutral-300">
-                    <span>粒子大小</span>
+                    <span>{settings.language === 'zh' ? '粒子直径' : 'Particle Size'}</span>
                     <span className="text-pink-400 font-mono font-medium">{settings.particleSize.toFixed(1)} px</span>
                   </div>
                   <input
@@ -332,7 +447,7 @@ export const Controls: React.FC<ControlsProps> = ({
                 {/* Heart Scale */}
                 <div className="flex flex-col gap-1.5">
                   <div className="flex justify-between text-[11px] font-medium text-neutral-300">
-                    <span>心脏比例</span>
+                    <span>{settings.language === 'zh' ? '心脏轮廓缩放' : 'Heart Contour Scale'}</span>
                     <span className="text-pink-400 font-mono font-medium">{settings.heartScale.toFixed(2)}x</span>
                   </div>
                   <input
@@ -356,18 +471,21 @@ export const Controls: React.FC<ControlsProps> = ({
               {/* Interaction Modes */}
               <div className="flex flex-col gap-2">
                 <label className="text-xs font-medium text-neutral-300 flex items-center justify-between">
-                  <span>光标交互力场</span>
+                  <span>{settings.language === 'zh' ? '光标交互力场' : 'Cursor Force Fields'}</span>
                   <span className="text-[10px] text-pink-400/80 font-mono uppercase font-medium">
-                    {settings.interactionMode === 'none' ? '关闭' : settings.interactionMode}
+                    {settings.interactionMode === 'none' 
+                      ? (settings.language === 'zh' ? '已关闭' : 'Disabled') 
+                      : settings.interactionMode
+                    }
                   </span>
                 </label>
                 <div className="grid grid-cols-2 gap-1.5">
                   {[
-                    { id: 'repel', label: '排斥力场' },
-                    { id: 'attract', label: '引力磁吸' },
-                    { id: 'vortex', label: '星流漩涡' },
-                    { id: 'gravity_flow', label: '重力垂坠' },
-                    { id: 'none', label: '关闭力场' },
+                    { id: 'repel', label: settings.language === 'zh' ? '排斥力场' : 'Repel Field' },
+                    { id: 'attract', label: settings.language === 'zh' ? '引力磁吸' : 'Gravity Pull' },
+                    { id: 'vortex', label: settings.language === 'zh' ? '星流漩涡' : 'Cosmic Vortex' },
+                    { id: 'gravity_flow', label: settings.language === 'zh' ? '重力垂坠' : 'Downward Flow' },
+                    { id: 'none', label: settings.language === 'zh' ? '关闭交互力场' : 'Disable Physics' },
                   ].map((mode) => (
                     <button
                       id={`interaction-btn-${mode.id}`}
@@ -391,7 +509,7 @@ export const Controls: React.FC<ControlsProps> = ({
                 {settings.interactionMode !== 'none' && (
                   <div className="flex flex-col gap-1.5">
                     <div className="flex justify-between text-[11px] font-medium text-neutral-300">
-                      <span>力场波及半径</span>
+                      <span>{settings.language === 'zh' ? '力场作用范围' : 'Field Interaction Radius'}</span>
                       <span className="text-pink-400 font-mono font-medium">{settings.interactionRadius} px</span>
                     </div>
                     <input
@@ -410,7 +528,7 @@ export const Controls: React.FC<ControlsProps> = ({
                 {/* Gravity */}
                 <div className="flex flex-col gap-1.5">
                   <div className="flex justify-between text-[11px] font-medium text-neutral-300">
-                    <span>额外重力拉扯</span>
+                    <span>{settings.language === 'zh' ? '物理重力拉扯' : 'Gravity Draining Force'}</span>
                     <span className="text-pink-400 font-mono font-medium">{settings.gravity.toFixed(2)} g</span>
                   </div>
                   <input
@@ -428,7 +546,7 @@ export const Controls: React.FC<ControlsProps> = ({
                 {/* Spring Stiffness */}
                 <div className="flex flex-col gap-1.5">
                   <div className="flex justify-between text-[11px] font-medium text-neutral-300">
-                    <span>回归引力 (弹性系数)</span>
+                    <span>{settings.language === 'zh' ? '回归引力 (弹性系数)' : 'Return Spring Stiffness'}</span>
                     <span className="text-pink-400 font-mono font-medium">{settings.springStiffness.toFixed(3)}</span>
                   </div>
                   <input
@@ -446,7 +564,7 @@ export const Controls: React.FC<ControlsProps> = ({
                 {/* Damping */}
                 <div className="flex flex-col gap-1.5">
                   <div className="flex justify-between text-[11px] font-medium text-neutral-300">
-                    <span>阻尼系数 (空气摩擦)</span>
+                    <span>{settings.language === 'zh' ? '阻尼系数 (空气阻力)' : 'Damping (Air Friction)'}</span>
                     <span className="text-pink-400 font-mono font-medium">{settings.damping.toFixed(2)}</span>
                   </div>
                   <input
@@ -464,7 +582,7 @@ export const Controls: React.FC<ControlsProps> = ({
                 {/* Sparkle Twinkle Rate */}
                 <div className="flex flex-col gap-1.5">
                   <div className="flex justify-between text-[11px] font-medium text-neutral-300">
-                    <span>粒子瞬态闪烁率</span>
+                    <span>{settings.language === 'zh' ? '粒子瞬态闪烁率' : 'Twinkle Sparkle Rate'}</span>
                     <span className="text-pink-400 font-mono font-medium">{(settings.sparkleRate * 10).toFixed(0)}%</span>
                   </div>
                   <input
@@ -487,25 +605,48 @@ export const Controls: React.FC<ControlsProps> = ({
             <div className="flex flex-col gap-3 text-xs text-neutral-400 bg-neutral-900/30 p-3 rounded-xl border border-neutral-900/60 leading-relaxed">
               <h3 className="font-semibold text-neutral-200 flex items-center gap-1">
                 <HelpCircle className="w-4 h-4 text-pink-400" />
-                <span>交互手势与玩法</span>
+                <span>{settings.language === 'zh' ? '交互手势与物理玩法' : 'Interactive Controls & Guide'}</span>
               </h3>
-              <ul className="list-disc pl-4 space-y-1.5">
-                <li>
-                  <strong className="text-neutral-300">滑动光标：</strong>
-                  移动鼠标或在触摸屏滑动，激活选中的交互力场（排斥、吸附或漩涡旋转粒子）。
-                </li>
-                <li>
-                  <strong className="text-neutral-300">左键点击：</strong>
-                  在画布任何位置轻点，将会爆发一次高能的「休克波力场脉冲」，将粒子向外爆破。
-                </li>
-                <li>
-                  <strong className="text-neutral-300">自主搏动：</strong>
-                  开关控制心脏是否根据真实的双窦性心率进行弹性脉动。
-                </li>
-                <li>
-                  <strong className="text-neutral-300">参数调节：</strong>
-                  提高「重力拉扯」可以模拟粒子像漏沙一样滑落；配合「回归引力」将呈现强烈的拉扯抗衡美学。
-                </li>
+              <ul className="list-disc pl-4 space-y-1.5 text-[11px]">
+                {settings.language === 'zh' ? (
+                  <>
+                    <li>
+                      <strong className="text-neutral-300">滑动光标：</strong>
+                      移动鼠标或在触摸屏滑动，激活选中的交互力场（排斥、吸附或漩涡旋转粒子）。
+                    </li>
+                    <li>
+                      <strong className="text-neutral-300">左键点击：</strong>
+                      在画布任何位置轻点，将会爆发一次高能的「休克波力场脉冲」，将粒子向外爆破。
+                    </li>
+                    <li>
+                      <strong className="text-neutral-300">自主搏动：</strong>
+                      开关控制心脏是否根据真实的双窦性心率进行弹性脉动。
+                    </li>
+                    <li>
+                      <strong className="text-neutral-300">参数调节：</strong>
+                      提高「重力拉扯」可以模拟粒子像漏沙一样滑落；配合「回归引力」将呈现强烈的拉扯抗衡美学。
+                    </li>
+                  </>
+                ) : (
+                  <>
+                    <li>
+                      <strong className="text-neutral-300">Cursor Movements:</strong>
+                      Hover mouse or drag on a touchscreen to activate magnetic force fields (repel, attract, vortex).
+                    </li>
+                    <li>
+                      <strong className="text-neutral-300">Left Clicking:</strong>
+                      Click anywhere on the viewport to unleash a powerful outwards shockwave pulsing stardust away.
+                    </li>
+                    <li>
+                      <strong className="text-neutral-300">Auto Beating:</strong>
+                      Toggle biological double-pulse (lub-dub) motion modeled dynamically using medical heart rhythms.
+                    </li>
+                    <li>
+                      <strong className="text-neutral-300">Physics Engine:</strong>
+                      Unleash gravity to pull particles downward; adjust return strength to tune the aesthetic snap-back rate.
+                    </li>
+                  </>
+                )}
               </ul>
               <div className="border-t border-neutral-900 pt-2.5 mt-1 flex items-center gap-1.5 justify-center text-[10px] text-neutral-500 font-mono">
                 <span>Rendering via Canvas 2D Additive Blending</span>

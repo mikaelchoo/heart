@@ -35,29 +35,42 @@ export const ParticleCanvas = forwardRef<ParticleCanvasRef, ParticleCanvasProps>
 
         const now = ctx.currentTime;
 
-        // Base heartbeat synthesizer: extremely warm filtered sinus thump (lub / dub)
-        const osc = ctx.createOscillator();
+        // Base heartbeat synthesizer: layered sine + triangle waves for a chest-thumping bass impact
+        const oscSine = ctx.createOscillator();
+        const oscTri = ctx.createOscillator();
         const filter = ctx.createBiquadFilter();
         const gainNode = ctx.createGain();
 
-        osc.connect(filter);
+        oscSine.connect(filter);
+        oscTri.connect(filter);
         filter.connect(gainNode);
         gainNode.connect(ctx.destination);
 
-        osc.type = 'sine';
-        // Lub has slightly higher pitch/impact than Dub
-        osc.frequency.setValueAtTime(isLub ? 56 : 48, now);
-        osc.frequency.exponentialRampToValueAtTime(10, now + (isLub ? 0.16 : 0.12));
+        // Sinusoidal sub-bass layer
+        oscSine.type = 'sine';
+        oscSine.frequency.setValueAtTime(isLub ? 52 : 44, now);
+        oscSine.frequency.exponentialRampToValueAtTime(5, now + (isLub ? 0.18 : 0.14));
 
+        // Triangle punchy layer (contains odd harmonics to sound solid on mobile/laptop speakers)
+        oscTri.type = 'triangle';
+        oscTri.frequency.setValueAtTime(isLub ? 68 : 58, now);
+        oscTri.frequency.exponentialRampToValueAtTime(10, now + (isLub ? 0.15 : 0.11));
+
+        // Resonant lowpass filter to emulate chest wall damping and acoustic pressure
         filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(90, now);
+        filter.frequency.setValueAtTime(isLub ? 120 : 100, now);
+        filter.frequency.exponentialRampToValueAtTime(30, now + (isLub ? 0.2 : 0.15));
+        filter.Q.setValueAtTime(6, now); // Add resonance for punchy thuds
 
+        // Master amplitude envelope
         gainNode.gain.setValueAtTime(0, now);
-        gainNode.gain.linearRampToValueAtTime(isLub ? 0.5 : 0.28, now + 0.015);
-        gainNode.gain.exponentialRampToValueAtTime(0.001, now + (isLub ? 0.22 : 0.16));
+        gainNode.gain.linearRampToValueAtTime(isLub ? 0.85 : 0.52, now + 0.012); // Slightly higher volume
+        gainNode.gain.exponentialRampToValueAtTime(0.001, now + (isLub ? 0.28 : 0.22));
 
-        osc.start(now);
-        osc.stop(now + (isLub ? 0.25 : 0.2));
+        oscSine.start(now);
+        oscSine.stop(now + (isLub ? 0.3 : 0.24));
+        oscTri.start(now);
+        oscTri.stop(now + (isLub ? 0.3 : 0.24));
 
         // Sweet crystal star chimes in Birthday Mode
         if (settings.isBirthdayMode) {

@@ -23,6 +23,12 @@ export interface AppSettings {
   isBeating: boolean;
   soundEnabled: boolean;
   isBirthdayMode: boolean;
+  // Customizable details
+  language: 'zh' | 'en';
+  birthdayName: string;
+  birthdayAge: number;
+  blessingZh: string;
+  blessingEn: string;
 }
 
 export interface Particle {
