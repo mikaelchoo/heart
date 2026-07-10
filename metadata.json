@@ -1,0 +1,6 @@
+{
+  "name": "Particle Heart",
+  "description": "An interactive, beautifully crafted beating particle heart on HTML5 Canvas with custom physics, colors, and mouse interaction.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
